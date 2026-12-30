@@ -106,4 +106,12 @@ class StorefrontTest extends TestCase
         $this->patch('/cart/flip-cover', ['quantity' => 0]);
         $this->get('/cart')->assertSee('Your cart is empty');
     }
+
+    public function test_links_use_https_behind_a_tls_terminating_proxy(): void
+    {
+        $this->get('/products', ['X-Forwarded-Proto' => 'https'])
+            ->assertOk()
+            ->assertSee('action="https://', false)
+            ->assertDontSee('action="http://', false);
+    }
 }
