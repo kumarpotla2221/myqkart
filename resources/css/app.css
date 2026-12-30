@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #fbf5f3;
+    --color-blush: #f9e6e4;
+    --color-ink: #333232;
+    --color-brand: #db3a34;
+    --color-mist: #ebebeb;
+    --color-placeholder: #d9d9d9;
+    --color-muted: #5c5c5c;
+    --color-soft: #d6d6d6;
+    --color-faint: #c2c2c2;
+
+    --radius-card: 12px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 16px;
+
+        @media (width >= 64rem) {
+            scroll-padding-top: 112px;
+        }
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+/* 1340px content column inside the 1440px design frame. */
+@utility shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: clamp(20px, 3.4722vw, 50px);
+}
+
+@utility section-band {
+    background-image: linear-gradient(
+        180deg,
+        var(--color-cream) 0%,
+        var(--color-blush) 20%,
+        var(--color-blush) 80%,
+        var(--color-cream) 100%
+    );
+}
+
+/* A swipeable row on phones; from md up the element's own grid classes apply. */
+@utility rail {
+    @media (width < 48rem) {
+        position: relative; /* contains .sr-only text so it cannot widen the page */
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        margin-inline: -20px;
+        padding-inline: 20px;
+        scroll-padding-inline: 20px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        & > * {
+            flex: 0 0 var(--rail-item, 148px);
+            scroll-snap-align: start;
+        }
+    }
+}
