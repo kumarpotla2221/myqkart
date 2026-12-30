@@ -1,5 +1,5 @@
 {{-- Hero --}}
-<section class="shell">
+<section data-hero class="shell">
     <div class="relative isolate flex min-h-[400px] sm:min-h-[520px] items-end overflow-hidden rounded-[24px] sm:rounded-[31px] bg-mist p-6 sm:p-[50px] lg:h-[614px] lg:items-start lg:pt-[183px]">
         <img src="{{ asset('images/home/hero.webp') }}" alt="Three friends taking a selfie with phone accessories" width="2680" height="1394" fetchpriority="high"
             class="absolute inset-0 -z-10 size-full object-cover object-[70%_center] lg:object-center">

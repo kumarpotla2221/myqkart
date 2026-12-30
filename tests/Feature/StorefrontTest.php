@@ -43,6 +43,18 @@ class StorefrontTest extends TestCase
         $this->get('/lifestyle')->assertSee('href="'.route('home').'"', false);
     }
 
+    #[TestWith(['/'])]
+    #[TestWith(['/lifestyle'])]
+    public function test_store_toggles_open_the_other_store_below_the_hero(string $url): void
+    {
+        $response = $this->get($url)->assertSee('id="departments"', false);
+
+        foreach (['home', 'lifestyle'] as $route) {
+            $link = '<a href="'.route($route).'#departments" data-store-toggle=';
+            $response->assertSee($link.'"header"', false)->assertSee($link.'"tabs"', false);
+        }
+    }
+
     public function test_product_slugs_are_unique_across_stores(): void
     {
         $this->assertSame([], array_intersect_key(

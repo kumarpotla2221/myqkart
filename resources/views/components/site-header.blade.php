@@ -4,11 +4,11 @@
     <div class="flex w-full items-center justify-between gap-8 md:w-auto lg:items-start">
         <a href="{{ route('home') }}" class="font-display text-[28px] leading-[48px] font-bold md:text-[32px] xl:w-[158px]">MyQKART</a>
         <nav aria-label="Store" class="flex h-[44px] w-[96px] shrink-0 rounded-[22px] bg-mist p-1 lg:mt-[5px]">
-            <a href="{{ route('home') }}" aria-label="Mobile accessories" @if ($store === 'mobile') aria-current="page" @endif
+            <a href="{{ route('home') }}#departments" data-store-toggle="header" aria-label="Mobile accessories" @if ($store === 'mobile') aria-current="page" @endif
                 @class(['relative h-[36px] w-[44px] rounded-[18px]', 'bg-brand text-cream' => $store === 'mobile'])>
                 <span class="absolute top-[8px] left-[16.17px] h-[20px] w-[11.667px] rounded-[3.333px] border-[1.667px] border-current"></span>
             </a>
-            <a href="{{ route('lifestyle') }}" aria-label="Lifestyle" @if ($store === 'lifestyle') aria-current="page" @endif class="h-[36px] w-[44px]">
+            <a href="{{ route('lifestyle') }}#departments" data-store-toggle="header" aria-label="Lifestyle" @if ($store === 'lifestyle') aria-current="page" @endif class="h-[36px] w-[44px]">
                 <img src="{{ asset($store === 'lifestyle' ? 'images/lifestyle/toggle-lifestyle-active.svg' : 'images/home/toggle-lifestyle.svg') }}" alt="" width="44" height="36">
             </a>
         </nav>
